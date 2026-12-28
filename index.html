@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Cuối Học kì 1 - Tin học 9 - Thầy Hòa</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS & JS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Hiệu ứng rung nhẹ khi chọn sai */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        /* Hiệu ứng mượt mà khi hiển thị */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- HEADER CHÍNH -->
+    <header class="bg-gradient-to-r from-blue-700 via-indigo-700 to-indigo-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 sm:py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+                <div class="bg-white/15 backdrop-blur-sm p-2.5 rounded-xl border border-white/20 shrink-0 mt-0.5 sm:mt-0">
+                    <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-900 text-xs sm:text-sm font-extrabold px-3 py-0.5 rounded-full shadow-sm">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"></path></svg>
+                            Giáo viên: Thầy Hòa
+                        </span>
+                        <span class="text-xs font-medium text-blue-100 bg-white/10 px-2.5 py-0.5 rounded-full">Bài 1 – Bài 8</span>
+                    </div>
+                    <h1 class="text-base sm:text-xl font-bold tracking-tight mt-1 leading-snug">
+                        Đề cương Ôn tập Cuối Học kì 1 – Tin học 9 (KNTT 2026–2027)
+                    </h1>
+                </div>
+            </div>
+
+            <!-- CHUYỂN TAB CHÍNH -->
+            <nav class="flex bg-indigo-950/50 p-1 rounded-xl border border-white/15 self-start md:self-center w-full md:w-auto">
+                <button id="tabBtnQuiz" onclick="switchMainTab('quiz')" class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Luyện tập Trắc nghiệm</span>
+                </button>
+                <button id="tabBtnStudy" onclick="switchMainTab('study')" class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-blue-100 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span>Kiến thức Trọng tâm &amp; Tự luận</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: LUYỆN TẬP TRẮC NGHIỆM -->
+        <!-- ========================================================= -->
+        <section id="sectionQuiz" class="space-y-5">
+
+            <!-- THANH CÔNG CỤ LỌC & THỐNG KÊ -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                    <!-- Bộ lọc phân loại câu hỏi -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+                            Tất cả (29 câu)
+                        </button>
+                        <button onclick="setFilter('mcq')" id="filter-mcq" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Trắc nghiệm 4 lựa chọn (24 câu)
+                        </button>
+                        <button onclick="setFilter('tf')" id="filter-tf" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Trắc nghiệm Đúng - Sai (5 câu - 20 ý)
+                        </button>
+                    </div>
+
+                    <!-- Thống kê & Nút làm lại -->
+                    <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                        <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                Hoàn thành: <strong id="statCompleted">0</strong>/<span id="statTotal">29</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-rose-700 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl">
+                                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                                Số lần chọn sai: <strong id="statMistakes">0</strong>
+                            </span>
+                        </div>
+                        <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            <span>Làm lại từ đầu (Xáo trộn đáp án)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến độ -->
+                <div>
+                    <div class="flex justify-between text-xs font-medium text-slate-500 mb-1.5">
+                        <span id="progressLabel">Câu 1 / 29</span>
+                        <span id="progressPercent">0% hoàn thành</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="progressBar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Danh sách ô điều hướng nhanh câu hỏi -->
+                <div class="pt-1">
+                    <div id="questionNavGrid" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- KHUNG HIỂN THỊ CÂU HỎI HIỆN TẠI -->
+            <div id="quizCard" class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-7 transition-all">
+                <!-- Header câu hỏi -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span id="qBadgeType" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800">
+                            Trắc nghiệm 4 lựa chọn
+                        </span>
+                        <span id="qBadgeLesson" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">
+                            Bài 1
+                        </span>
+                    </div>
+                    <button onclick="toggleHint()" id="btnToggleHint" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition-all">
+                        <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        <span>Xem gợi ý cách làm</span>
+                    </button>
+                </div>
+
+                <!-- Hộp Gợi ý (Ẩn mặc định) -->
+                <div id="hintBox" class="hidden mb-5 bg-amber-50/90 border-l-4 border-amber-400 p-4 rounded-r-xl text-sm text-amber-950 animate-fade-in">
+                    <div class="font-bold flex items-center gap-1.5 text-amber-800 mb-1">
+                        <span>💡 Mẹo &amp; Kiến thức trọng tâm gợi ý:</span>
+                    </div>
+                    <p id="hintText" class="leading-relaxed"></p>
+                </div>
+
+                <!-- Nội dung đề bài -->
+                <div class="mb-6">
+                    <h2 id="questionTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                        <!-- Render bằng JS -->
+                    </h2>
+                </div>
+
+                <!-- Khu vực đáp án (Thay đổi theo MCQ hoặc Đúng/Sai) -->
+                <div id="optionsContainer" class="space-y-3">
+                    <!-- Render bằng JS -->
+                </div>
+
+                <!-- Khu vực Phản hồi & Giải thích chi tiết -->
+                <div id="feedbackContainer" class="mt-6 hidden animate-fade-in">
+                    <!-- Render bằng JS -->
+                </div>
+
+                <!-- Thanh điều hướng Câu trước / Câu tiếp theo -->
+                <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button id="btnPrev" onclick="prevQuestion()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Câu trước</span>
+                    </button>
+
+                    <div id="lockNotice" class="hidden sm:flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                        <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        <span>Hoàn thành đúng câu này để mở khóa câu tiếp theo</span>
+                    </div>
+
+                    <button id="btnNext" onclick="nextQuestion()" disabled class="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:cursor-not-allowed transition-all">
+                        <span id="btnNextText">Câu tiếp theo</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH TỔNG KẾT RỰC RỠ (HIỆN KHI HOÀN THÀNH CÂU CUỐI) -->
+            <div id="summaryScreen" class="hidden bg-white rounded-3xl shadow-xl border-2 border-indigo-100 p-6 sm:p-10 text-center space-y-6 animate-fade-in">
+                <div class="w-20 h-20 mx-auto bg-gradient-to-tr from-amber-400 to-yellow-300 rounded-full flex items-center justify-center shadow-lg shadow-amber-200">
+                    <svg class="w-11 h-11 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+                        Xuất sắc hoàn thành!
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        Chúc mừng em đã hoàn thành bài luyện tập!
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+                        Em đã chinh phục toàn bộ câu hỏi trong phần ôn tập Tin học 9 (Kết nối tri thức với cuộc sống).
+                    </p>
+                </div>
+
+                <!-- Thẻ thống kê kết quả -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                    <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4">
+                        <div class="text-xs font-semibold text-blue-600 uppercase">Số câu hoàn thành</div>
+                        <div id="sumTotalDone" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-1">29 / 29</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-100 rounded-2xl p-4">
+                        <div class="text-xs font-semibold text-rose-600 uppercase">Số lần chọn nhầm</div>
+                        <div id="sumMistakes" class="text-2xl sm:text-3xl font-extrabold text-rose-900 mt-1">0</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+                        <div class="text-xs font-semibold text-emerald-600 uppercase">Đánh giá mức độ</div>
+                        <div id="sumRating" class="text-lg sm:text-xl font-extrabold text-emerald-900 mt-2">Rất vững kiến thức!</div>
+                    </div>
+                </div>
+
+                <!-- Lời khuyên của Thầy Hòa -->
+                <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-5 max-w-2xl mx-auto text-left">
+                    <div class="flex items-center gap-2 font-bold text-indigo-900 mb-2">
+                        <span class="text-lg">👨‍🏫</span>
+                        <span>Lời dặn dò ôn thi của Thầy Hòa:</span>
+                    </div>
+                    <ul class="text-sm text-indigo-950 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <li>Trong đề kiểm tra cuối HK1, <strong>Bài 5, Bài 6 và Bài 8 chiếm tỉ trọng điểm lớn nhất</strong>, em hãy xem kĩ lại phần này ở Tab <em>Kiến thức Trọng tâm</em>.</li>
+                        <li>Với câu hỏi Đúng – Sai, luôn xét từng ý độc lập và cảnh giác với các từ tuyệt đối như <em>“chỉ”, “luôn”, “mọi”, “hoàn toàn”</em>.</li>
+                        <li>Hãy bấm <strong>Ôn tập lại</strong> để xáo trộn lại thứ tự các đáp án A, B, C, D nhằm kiểm tra trí nhớ thực chất thay vì nhớ vị trí chữ cái nhé!</li>
+                    </ul>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="executeReset()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-md transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        <span>Ôn tập lại (Xáo trộn đáp án)</span>
+                    </button>
+                    <button onclick="switchMainTab('study')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-white text-indigo-700 border-2 border-indigo-200 hover:bg-indigo-50 transition-all">
+                        <span>Xem Kiến thức Trọng tâm &amp; Tự luận</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: KIẾN THỨC TRỌNG TÂM & TỰ LUẬN (BÀI 1 - 8) -->
+        <!-- ========================================================= -->
+        <section id="sectionStudy" class="hidden space-y-8 animate-fade-in">
+
+            <!-- CẤU TRÚC ĐỀ THI & CHIẾN THUẬT LÀM BÀI -->
+            <div class="bg-gradient-to-br from-indigo-900 to-blue-800 text-white rounded-2xl p-6 shadow-md">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-900 px-3 py-1 rounded-full">Định hướng ôn tập Thầy Hòa</span>
+                        <h2 class="text-xl sm:text-2xl font-bold mt-2">Cấu trúc Đề kiểm tra Cuối Học kì 1 (10,0 điểm)</h2>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl px-4 py-2.5 text-sm">
+                        <span class="text-amber-300 font-bold">🔥 Trọng tâm lớn nhất:</span>
+                        <span class="font-semibold">Bài 5 (8 lệnh), Bài 6 (7 lệnh), Bài 8 (7 lệnh)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+                        <div class="text-amber-300 font-extrabold text-base">Phần I (3,0 điểm)</div>
+                        <div class="font-semibold text-sm mt-1">12 câu nhiều lựa chọn (0,25đ/câu)</div>
+                        <p class="text-xs text-blue-100 mt-2 leading-relaxed">Đọc kĩ từ phủ định (<em>“không phải”, “sai”</em>). Loại dần đáp án chắc chắn sai rồi mới chọn.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+                        <div class="text-amber-300 font-extrabold text-base">Phần II (4,0 điểm)</div>
+                        <div class="font-semibold text-sm mt-1">4 câu Đúng – Sai (4 ý/câu, 0,25đ/ý)</div>
+                        <p class="text-xs text-blue-100 mt-2 leading-relaxed">Xét từng ý độc lập. Cẩn thận từ tuyệt đối như <em>“chỉ”, “luôn”, “mọi”, “hoàn toàn”</em> (thường sai).</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+                        <div class="text-amber-300 font-extrabold text-base">Phần III (3,0 điểm)</div>
+                        <div class="font-semibold text-sm mt-1">3 câu tự luận (1,0đ/câu: 1 hiểu, 2 vận dụng)</div>
+                        <p class="text-xs text-blue-100 mt-2 leading-relaxed">Trả lời đủ ý, đúng thuật ngữ; trình bày theo bước hoặc gạch đầu dòng; có ví dụ khi đề yêu cầu.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NHỮNG NHẦM LẪN THƯỜNG GẶP -->
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 sm:p-6">
+                <h3 class="text-lg font-extrabold text-rose-900 flex items-center gap-2 mb-4">
+                    <span>⚠️ 8 Điểm Nhầm Lẫn Thường Gặp Cần Tránh</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-rose-950">
+                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100">
+                        <strong>1. Số lượng ≠ Chất lượng:</strong> Nhiều bản tin chưa chắc đã hữu ích; chất lượng mới quyết định hiệu quả giải quyết vấn đề.
+                    </div>
+                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100">
+                        <strong>2. Bốn tiêu chí thông tin:</strong> <em>Mới – Chính xác – Đầy đủ – Sử dụng được</em>. Thiếu chi tiết → Đầy đủ; sai tên/địa chỉ → Chính xác; lỗi thời → Mới; lạc đề → Sử dụng được.
+                    </div>
+                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100">
+                        <strong>3. Ba văn bản pháp luật:</strong> Luật CNTT (<strong>2006</strong>), Nghị định 72/2013/NĐ-CP (<strong>2013</strong>), Luật An ninh mạng (<strong>2018</strong>). Nhớ đúng năm ban hành!
+                    </div>
+                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100">
+                        <strong>4. Phần mềm mô phỏng:</strong> Không thay thế hoàn toàn thí nghiệm thật; chỉ hỗ trợ nghiên cứu an toàn, trực quan, chi phí thấp.
+                    </div>
+                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100">
+                        <strong>5. Cách mắc Ampe kế:</strong> Mắc <strong>nối tiếp</strong> với đoạn mạch cần đo, không mắc song song, không mắc trực tiếp vào hai cực nguồn điện.
+                    </div>
+                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100">
+                        <strong>6. Hệ màu CMYK:</strong> Cyan + Yellow = <strong>Green (lục)</strong>; Cyan + Magenta = <strong>Blue (lam)</strong>; Magenta + Yellow = <strong>Red (đỏ)</strong>.
+                    </div>
+                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100">
+                        <strong>7. Đính kèm trong MindMaple:</strong> Đính kèm tệp (<code>Insert → Attachment</code>) khác đính kèm đường liên kết (<code>Insert/Hyperlink</code>, ô <code>Link to</code>).
+                    </div>
+                    <div class="bg-white/80 p-3.5 rounded-xl border border-rose-100">
+                        <strong>8. Ba cách chia sẻ:</strong> Chia sẻ để xem, chia sẻ để cập nhật, và cộng tác thời gian thực (chỉ cách 3 cần phần mềm trực tuyến cho nhiều người cùng sửa).
+                    </div>
+                </div>
+            </div>
+
+            <!-- TÓM TẮT KIẾN THỨC TRỌNG TÂM BÀI 1 - BÀI 8 -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <h3 class="text-xl font-extrabold text-slate-900">📚 Tóm tắt Kiến thức Trọng tâm (Bài 1 – Bài 8)</h3>
+                    <span class="text-xs font-medium text-slate-500">Bấm vào từng bài để mở rộng / thu gọn nội dung chi tiết</span>
+                </div>
+                <div id="lessonsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+
+            <!-- PHẦN 3: 6 CÂU HỎI TỰ LUẬN LUYỆN TẬP -->
+            <div class="pt-4 border-t border-slate-200">
+                <div class="mb-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold uppercase tracking-wider mb-1">Phần III · 3,0 điểm</span>
+                    <h3 class="text-xl font-extrabold text-slate-900">✍️ 6 Câu hỏi Tự luận &amp; Hướng dẫn Chấm điểm</h3>
+                    <p class="text-sm text-slate-600 mt-1">Em hãy tự nháp ý chính ra giấy trước, sau đó bấm <strong>“Xem gợi ý đáp án &amp; Thang điểm”</strong> để tự chấm điểm cho mình nhé!</p>
+                </div>
+
+                <div id="essayContainer" class="space-y-4">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+     <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+            <p class="font-semibold text-slate-700">Ôn tập Học kì I Tin học 9 – Biên soạn & Giảng dạy: <span class="text-blue-700 font-bold">Thầy Hòa</span></p>
+            <p class="mt-1">Chúc các em học sinh lớp 9 ôn tập thật tốt và đạt điểm cao trong kì kiểm tra cuối Học kì I!</p>
+        </div>
+    </footer>
+
+    <!-- MODAL XÁC NHẬN LÀM LẠI TỪ ĐẦU (THAY THẾ CONFIRM) -->
+    <div id="resetModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade-in">
+            <div class="flex items-center gap-3 text-indigo-700 mb-3">
+                <div class="bg-indigo-100 p-2 rounded-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Làm lại từ đầu &amp; Xáo trộn đáp án?</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Toàn bộ tiến độ làm bài hiện tại sẽ được đặt lại về 0 và vị trí các đáp án A, B, C, D của 24 câu trắc nghiệm sẽ được <strong>xáo trộn ngẫu nhiên</strong> để em luyện tập lại hiệu quả nhất.
+            </p>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+                    Hủy bỏ
+                </button>
+                <button onclick="executeReset()" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors">
+                    Đồng ý làm lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT XỬ LÝ LOGIC & DỮ LIỆU -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. DỮ LIỆU CÂU HỎI TRẮC NGHIỆM (24 MCQ + 5 ĐÚNG/SAI)
+        const RAW_QUESTIONS = [
+            // --- 24 CÂU TRẮC NGHIỆM 4 LỰA CHỌN ---
+            {
+                id: 1,
+                type: 'mcq',
+                lesson: 'Bài 1',
+                question: 'Bộ xử lí thông tin làm việc với dữ liệu được biểu diễn dưới dạng nào?',
+                correct: 'Dãy bit.',
+                wrongs: ['Bảng biểu.', 'Sơ đồ khối.', 'Văn bản thuần tuý.'],
+                hint: 'Xem lại Bài 1 (Thế giới kĩ thuật số): Bộ xử lí thông tin là thành phần quan trọng của máy tính, làm việc với dữ liệu được số hoá ở dạng cơ bản nhất gồm hai kí hiệu 0 và 1.',
+                explanation: 'Bộ xử lí thông tin làm việc với dữ liệu được biểu diễn dưới dạng dãy bit (các bit 0 và 1).'
+            },
+            {
+                id: 2,
+                type: 'mcq',
+                lesson: 'Bài 1',
+                question: 'Thiết bị nào sau đây là ví dụ về thiết bị có gắn bộ xử lí trong lĩnh vực ngân hàng?',
+                correct: 'Máy rút tiền tự động (ATM).',
+                wrongs: ['Tờ séc giấy.', 'Quyển sổ tiết kiệm.', 'Con dấu của ngân hàng.'],
+                hint: 'Tìm thiết bị điện tử tự động thực hiện giao dịch tài chính tại ngân hàng có khả năng xử lí dữ liệu thẻ và số tiền.',
+                explanation: 'Máy rút tiền tự động (ATM) là thiết bị có gắn bộ xử lí thông tin phổ biến trong lĩnh vực ngân hàng.'
+            },
+            {
+                id: 3,
+                type: 'mcq',
+                lesson: 'Bài 1',
+                question: 'Kính viễn vọng không gian Hubble được SGK nêu là ví dụ về ứng dụng của máy tính trong lĩnh vực nào?',
+                correct: 'Nghiên cứu vũ trụ.',
+                wrongs: ['Chăm sóc sức khoẻ.', 'Giải trí tại gia đình.', 'Thương mại điện tử.'],
+                hint: 'Từ khoá trong câu hỏi là “không gian Hubble” – liên quan đến thiên văn học và không gian ngoài Trái Đất.',
+                explanation: 'Kính viễn vọng không gian Hubble là ví dụ tiêu biểu về ứng dụng của máy tính trong lĩnh vực nghiên cứu vũ trụ.'
+            },
+            {
+                id: 4,
+                type: 'mcq',
+                lesson: 'Bài 2',
+                question: 'Một trang web giới thiệu trường học nhưng thiếu thông tin về học phí và môi trường học tập. Thông tin này hạn chế ở tiêu chí nào?',
+                correct: 'Tính đầy đủ.',
+                wrongs: ['Tính mới.', 'Tính chính xác.', 'Tính sử dụng được.'],
+                hint: 'Nhớ mẹo: “Thiếu chi tiết là tính đầy đủ; sai tên, sai địa chỉ là tính chính xác; lỗi thời là tính mới; lạc đề là tính sử dụng được.”',
+                explanation: 'Thông tin thiếu các chi tiết quan trọng (học phí, môi trường học tập) khiến người đọc không có cái nhìn tổng thể nên hạn chế ở tiêu chí Tính đầy đủ.'
+            },
+            {
+                id: 5,
+                type: 'mcq',
+                lesson: 'Bài 2',
+                question: 'Em đang tìm hiểu để chọn trường THPT công lập nhưng lại đọc bài viết về du học nước ngoài. Thông tin này không đáp ứng tiêu chí nào?',
+                correct: 'Tính sử dụng được.',
+                wrongs: ['Tính mới.', 'Tính đầy đủ.', 'Tính chính xác.'],
+                hint: 'Bài viết về du học nước ngoài không liên quan và không phù hợp với mục tiêu chọn trường THPT công lập của em.',
+                explanation: 'Thông tin không phù hợp với vấn đề cần giải quyết là vi phạm tiêu chí Tính sử dụng được.'
+            },
+            {
+                id: 6,
+                type: 'mcq',
+                lesson: 'Bài 3',
+                question: 'Khi tìm thông tin về điểm chuẩn và chỉ tiêu tuyển sinh, việc đầu tiên em cần làm là gì?',
+                correct: 'Xác định mục đích và yêu cầu tìm kiếm cụ thể.',
+                wrongs: ['Sao chép ngay bài viết đầu tiên tìm được.', 'Hỏi ý kiến một KOL trên mạng xã hội.', 'Chọn trường có nhiều lượt theo dõi nhất.'],
+                hint: 'Trong Nhiệm vụ 1 (Bài 3), trước khi mở máy tìm kiếm gõ từ khoá, bước khởi đầu luôn là xác định rõ mình cần tìm gì và để làm gì.',
+                explanation: 'Bước đầu tiên của quá trình tìm kiếm thông tin là xác định mục đích và yêu cầu tìm kiếm cụ thể.'
+            },
+            {
+                id: 7,
+                type: 'mcq',
+                lesson: 'Bài 3',
+                question: 'Địa chỉ trang web của Sở Giáo dục và Đào tạo thường có dạng nào?',
+                correct: 'Có tên miền edu.vn.',
+                wrongs: ['Có tên miền .shop.', 'Có tên miền .game.', 'Không có tên miền cố định.'],
+                hint: '“edu” là viết tắt của Education (Giáo dục), “vn” là mã quốc gia Việt Nam.',
+                explanation: 'Các cơ quan quản lí giáo dục và nhà trường tại Việt Nam thường sử dụng tên miền chính thức có đuôi edu.vn.'
+            },
+            {
+                id: 8,
+                type: 'mcq',
+                lesson: 'Bài 3',
+                question: 'Sau khi đánh giá chất lượng thông tin về các trường, em nên làm gì để lựa chọn nguyện vọng?',
+                correct: 'Sắp xếp các trường thành danh sách theo thứ tự ưu tiên, lưu ý tính khả thi.',
+                wrongs: ['Chỉ chọn trường xa nhà nhất.', 'Chọn ngẫu nhiên một trường.', 'Chọn trường có nhiều ảnh đẹp nhất.'],
+                hint: 'Việc chọn nguyện vọng cần dựa trên năng lực, sở thích, tính khả thi và sắp xếp mức độ ưu tiên từ cao xuống thấp.',
+                explanation: 'Sau khi đánh giá chất lượng thông tin, cần chọn phương án phù hợp năng lực, lưu ý tính khả thi và sắp xếp thành danh sách theo thứ tự ưu tiên.'
+            },
+            {
+                id: 9,
+                type: 'mcq',
+                lesson: 'Bài 4',
+                question: 'Luật An ninh mạng do Quốc hội ban hành vào năm nào?',
+                correct: 'Năm 2018.',
+                wrongs: ['Năm 2006.', 'Năm 2013.', 'Năm 2020.'],
+                hint: 'Nhớ bộ ba mốc năm: Luật CNTT (2006) → Nghị định 72 (2013) → Luật An ninh mạng (2018).',
+                explanation: 'Luật An ninh mạng được Quốc hội nước CHXHCN Việt Nam ban hành vào năm 2018.'
+            },
+            {
+                id: 10,
+                type: 'mcq',
+                lesson: 'Bài 4',
+                question: 'Nghị định 72/2013/NĐ-CP của Chính phủ quy định về nội dung nào sau đây?',
+                correct: 'Quản lí, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng.',
+                wrongs: ['Quản lí hoạt động xây dựng nhà ở.', 'Quy định về an toàn giao thông đường bộ.', 'Quy định về thi tuyển sinh vào lớp 10.'],
+                hint: 'Đây là văn bản pháp luật thuộc lĩnh vực Công nghệ thông tin và Internet ban hành năm 2013.',
+                explanation: 'Nghị định 72/2013/NĐ-CP quy định về quản lí, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng, trò chơi điện tử trên mạng.'
+            },
+            {
+                id: 11,
+                type: 'mcq',
+                lesson: 'Bài 4',
+                question: 'Hành vi nào sau đây xâm phạm quyền nhân thân của người khác trong môi trường số?',
+                correct: 'Đăng ảnh, địa chỉ nhà của người khác lên mạng khi chưa được đồng ý.',
+                wrongs: ['Gửi lời chúc sinh nhật cho bạn trên mạng xã hội.', 'Chia sẻ bài viết đã ghi rõ nguồn và được phép.', 'Báo cáo tin nhắn lừa đảo cho nhà cung cấp dịch vụ.'],
+                hint: 'Quyền nhân thân liên quan đến hình ảnh cá nhân, bí mật đời tư, địa chỉ nhà riêng, biển số xe của người khác.',
+                explanation: 'Đăng ảnh, địa chỉ nhà, biển số xe của người khác khi chưa được đồng ý là hành vi xâm phạm quyền nhân thân, uy tín của cá nhân.'
+            },
+            {
+                id: 12,
+                type: 'mcq',
+                lesson: 'Bài 5',
+                question: 'Các phần mềm GeoGebra, Cabri, Geometer’s Sketchpad giúp em làm việc nào sau đây?',
+                correct: 'Vẽ các hình hình học và giải toán.',
+                wrongs: ['Chỉnh sửa video.', 'Soạn thảo văn bản dài.', 'Quản lí thư điện tử.'],
+                hint: 'Từ “Geo” trong GeoGebra và Geometer’s Sketchpad có nghĩa là Hình học (Geometry).',
+                explanation: 'GeoGebra, Cabri II plus, Cabri 3D và Geometer’s Sketchpad là các phần mềm mô phỏng trong lĩnh vực hình học và giải toán.'
+            },
+            {
+                id: 13,
+                type: 'mcq',
+                lesson: 'Bài 5',
+                question: 'Phần mềm mô phỏng pha màu cho phép em tìm hiểu các hệ màu cơ bản nào sau đây?',
+                correct: 'RGB, CMYK, RYB.',
+                wrongs: ['Chỉ hệ màu đen – trắng.', 'Chỉ hệ màu xám.', 'Chỉ hệ màu xanh lá.'],
+                hint: 'Gồm hệ màu cộng ánh sáng (RGB), hệ màu trừ in ấn (CMYK) và hệ màu hội hoạ (RYB).',
+                explanation: 'Phần mềm mô phỏng pha màu giúp tìm hiểu các hệ màu cơ bản là RGB, CMYK và RYB.'
+            },
+            {
+                id: 14,
+                type: 'mcq',
+                lesson: 'Bài 5',
+                question: 'Trang https://www.traffic-simulation.de được dùng để nghiên cứu nội dung nào?',
+                correct: 'Giải pháp giảm bớt hiện tượng tắc nghẽn giao thông.',
+                wrongs: ['Phản ứng giữa các chất hoá học.', 'Cấu tạo các thiên thể.', 'Cách nấu các món ăn.'],
+                hint: 'Từ tiếng Anh “traffic” có nghĩa là giao thông.',
+                explanation: 'Trang traffic-simulation.de là phần mềm mô phỏng giao thông giúp nghiên cứu giải pháp giảm bớt hiện tượng tắc nghẽn giao thông.'
+            },
+            {
+                id: 15,
+                type: 'mcq',
+                lesson: 'Bài 5',
+                question: 'Phát biểu nào sau đây mô tả đúng nhất phần mềm mô phỏng?',
+                correct: 'Thể hiện trực quan sự vận động của đối tượng và cho phép người dùng tương tác để tìm hiểu cách hoạt động.',
+                wrongs: ['Chỉ phát video có sẵn, không cho tương tác.', 'Chỉ dùng để lưu trữ tài liệu.', 'Chỉ dùng để gửi thư điện tử.'],
+                hint: 'Điểm khác biệt cốt lõi giữa phần mềm mô phỏng và một đoạn video thông thường là khả năng “tương tác”.',
+                explanation: 'Phần mềm mô phỏng thể hiện trực quan sự vận động của một đối tượng và cho phép người dùng tương tác để tìm hiểu cách thức hoạt động.'
+            },
+            {
+                id: 16,
+                type: 'mcq',
+                lesson: 'Bài 6',
+                question: 'Để mở trang chủ của phần mềm mô phỏng PhET, em nhập địa chỉ nào vào thanh địa chỉ trình duyệt?',
+                correct: 'https://phet.colorado.edu',
+                wrongs: ['https://www.traffic-simulation.de', 'https://phutho.edu.vn', 'https://www.youtube.com'],
+                hint: 'PhET là dự án mô phỏng tương tác miễn phí của Đại học Colorado (Mỹ).',
+                explanation: 'Địa chỉ chính thức của kho mô phỏng trực tuyến PhET là https://phet.colorado.edu.'
+            },
+            {
+                id: 17,
+                type: 'mcq',
+                lesson: 'Bài 6',
+                question: 'Trong mô phỏng “Năng lượng: các dạng và sự chuyển hoá”, thiết bị nào sau đây chuyển hoá năng lượng thành điện năng?',
+                correct: 'Pin mặt trời.',
+                wrongs: ['Bếp điện.', 'Quạt điện.', 'Bóng đèn compact.'],
+                hint: 'Bếp điện, quạt điện, bóng đèn là các thiết bị tiêu thụ điện năng; thiết bị tạo ra điện năng ở đây hấp thụ ánh sáng Mặt Trời.',
+                explanation: 'Trong mô phỏng PhET, Pin mặt trời (và máy phát điện) đóng vai trò là thiết bị chuyển hoá năng lượng (quang năng) thành điện năng.'
+            },
+            {
+                id: 18,
+                type: 'mcq',
+                lesson: 'Bài 6',
+                question: 'Trong Geometer’s Sketchpad (bản 5), để mở công cụ tính toán, em có thể dùng tổ hợp phím nào?',
+                correct: 'Alt + =',
+                wrongs: ['Alt + F4.', 'Ctrl + P.', 'Shift + Tab.'],
+                hint: 'Phép tính toán thường gắn liền với dấu bằng (=).',
+                explanation: 'Trong Geometer’s Sketchpad, để mở bảng tính toán (Number / Calculate…), ta nhấn tổ hợp phím Alt + =.'
+            },
+            {
+                id: 19,
+                type: 'mcq',
+                lesson: 'Bài 7',
+                question: 'Cách nào sau đây cho phép các thành viên chủ động chỉnh sửa sơ đồ tư duy vào thời gian thuận tiện của mỗi người?',
+                correct: 'Chia sẻ để các thành viên khác chủ động cập nhật.',
+                wrongs: ['Chỉ trình bày trực tiếp trước nhóm.', 'In ra giấy và gửi cho từng người.', 'Cất giữ trong máy tính cá nhân.'],
+                hint: 'Phân biệt 4 cách sử dụng sơ đồ tư duy ở Bài 7: trình bày trực tiếp, chia sẻ để xem, chia sẻ để chủ động cập nhật, và cộng tác thời gian thực.',
+                explanation: 'Chia sẻ để các thành viên chủ động cập nhật giúp mỗi người có thể chỉnh sửa vào khung thời gian phù hợp với bản thân.'
+            },
+            {
+                id: 20,
+                type: 'mcq',
+                lesson: 'Bài 7',
+                question: 'Để nhiều thành viên cùng chỉnh sửa một sản phẩm tại cùng một thời điểm, nhóm nên dùng giải pháp nào?',
+                correct: 'Sơ đồ tư duy hoặc bài trình chiếu trực tuyến.',
+                wrongs: ['Sơ đồ tư duy chỉ lưu trên máy một bạn.', 'Chụp ảnh màn hình rồi gửi bản in.', 'Mỗi bạn làm một bản riêng, không trao đổi.'],
+                hint: 'Để cộng tác theo thời gian thực (cùng lúc), công cụ bắt buộc phải hoạt động trực tuyến (Online).',
+                explanation: 'Sử dụng phần mềm sơ đồ tư duy hoặc bài trình chiếu trực tuyến cho phép nhiều thành viên cùng cộng tác chỉnh sửa theo thời gian thực.'
+            },
+            {
+                id: 21,
+                type: 'mcq',
+                lesson: 'Bài 8',
+                question: 'Khi làm bài trình chiếu “Lược sử công cụ tính toán”, sau trang tiêu đề em tạo trang nào?',
+                correct: 'Trang dàn ý.',
+                wrongs: ['Trang cảm ơn.', 'Trang đáp án.', 'Trang mục lục hình ảnh.'],
+                hint: 'Sau trang bìa (tiêu đề), người xem cần biết bố cục tổng quát của bài trình bày gồm những phần chính nào.',
+                explanation: 'Theo Nhiệm vụ 3 (Bài 8), sau trang tiêu đề là trang dàn ý (nêu các mục chính như Mở đầu, dòng thời gian, các nhân vật, các thế hệ máy tính,…).'
+            },
+            {
+                id: 22,
+                type: 'mcq',
+                lesson: 'Bài 8',
+                question: 'Sơ đồ dòng thời gian trong bài trình chiếu có thể được tạo từ nguồn nào?',
+                correct: 'Mẫu có sẵn tìm trên Internet hoặc do giáo viên cung cấp.',
+                wrongs: ['Chỉ vẽ tay trên giấy.', 'Chỉ lấy từ ảnh chụp màn hình trò chơi.', 'Không thể tạo trong bài trình chiếu.'],
+                hint: 'Trong thực hành Bài 8, để tiết kiệm thời gian và đẹp mắt, ta tận dụng các mẫu (template) sẵn có.',
+                explanation: 'Sơ đồ dòng thời gian có thể được tạo nhanh chóng và trực quan từ các mẫu có sẵn tìm trên Internet hoặc do giáo viên cung cấp.'
+            },
+            {
+                id: 23,
+                type: 'mcq',
+                lesson: 'Bài 7',
+                question: 'Nguyên tắc nào sau đây đúng khi sử dụng công cụ trực quan để trình bày thông tin?',
+                correct: 'Dùng đơn giản, rõ ràng và chọn loại minh hoạ tốt nhất cho thông điệp.',
+                wrongs: ['Dùng càng nhiều hiệu ứng càng tốt.', 'Dùng nhiều màu chói để che bớt nội dung.', 'Chèn mọi hình ảnh tìm được vào một trang.'],
+                hint: 'Công cụ trực quan sinh ra để làm rõ thông điệp, không phải để gây rối mắt.',
+                explanation: 'Nguyên tắc vàng khi dùng công cụ trực quan là đơn giản, rõ ràng và chọn đúng loại minh hoạ phù hợp nhất với thông điệp.'
+            },
+            {
+                id: 24,
+                type: 'mcq',
+                lesson: 'Bài 7',
+                question: 'Màu sắc trong bài trình chiếu có thể được sử dụng để làm gì?',
+                correct: 'Tăng sự chú ý của người xem và cải thiện khả năng hiển thị thông tin.',
+                wrongs: ['Làm chữ khó đọc hơn.', 'Thay thế hoàn toàn nội dung.', 'Giảm chất lượng hình ảnh.'],
+                hint: 'Màu sắc hài hoà giúp làm nổi bật từ khoá quan trọng và tạo độ tương phản dễ nhìn.',
+                explanation: 'Màu sắc được sử dụng hợp lí trong bài trình chiếu giúp tăng sự chú ý của người xem và cải thiện khả năng hiển thị thông tin.'
+            },
+
+            // --- 5 CÂU TRẮC NGHIỆM ĐÚNG - SAI ---
+            {
+                id: 25,
+                type: 'tf',
+                lesson: 'Bài 1 & Bài 4',
+                question: 'Câu 1 (Đúng – Sai): Công nghệ thông tin có vai trò ngày càng lớn trong đời sống. Xét các phát biểu sau:',
+                hint: 'Cẩn thận với ý b) có từ tuyệt đối “chỉ” và ý d) nói về việc giao phó bài tập cho AI làm hộ.',
+                items: [
+                    {
+                        label: 'a)',
+                        text: 'Thư điện tử, tin nhắn, mạng xã hội giúp con người giảm bớt sự phụ thuộc vào không gian và thời gian khi giao tiếp.',
+                        answer: true,
+                        explanation: 'Đúng. Đây là tác động tích cực tiêu biểu của CNTT lên đời sống xã hội.'
+                    },
+                    {
+                        label: 'b)',
+                        text: 'Công nghệ thông tin chỉ mang lại tác động tích cực, không có tác động tiêu cực nào.',
+                        answer: false,
+                        explanation: 'Sai. Nếu sử dụng không đúng cách, CNTT vẫn gây tác động tiêu cực đến sức khoẻ thể chất, tinh thần và quyền riêng tư.'
+                    },
+                    {
+                        label: 'c)',
+                        text: 'Thiết bị số lỗi thời bị thải ra nhiều sẽ tạo thành rác thải điện tử gây hại cho môi trường.',
+                        answer: true,
+                        explanation: 'Đúng. Rác thải điện tử là một trong những tác động tiêu cực của công nghệ số đối với xã hội và môi trường.'
+                    },
+                    {
+                        label: 'd)',
+                        text: 'Nhờ trí tuệ nhân tạo làm hộ bài tập về nhà, làm văn là cách sử dụng công nghệ số đúng đắn và có lợi nhất.',
+                        answer: false,
+                        explanation: 'Sai. Quá lệ thuộc vào công nghệ để giải quyết cả những việc tự học cơ bản là tác động tiêu cực, làm thui chột tư duy.'
+                    }
+                ]
+            },
+            {
+                id: 26,
+                type: 'tf',
+                lesson: 'Bài 2 & Bài 3',
+                question: 'Câu 2 (Đúng – Sai): Bạn Lan thu thập thông tin để quyết định chọn trường THPT. Xét các phát biểu sau:',
+                hint: 'Phân biệt “số lượng” và “chất lượng”; chú ý từ tuyệt đối “mọi... chắc chắn đều có” ở ý d).',
+                items: [
+                    {
+                        label: 'a)',
+                        text: 'Chất lượng thông tin là yếu tố quan trọng, quyết định hiệu quả của việc giải quyết vấn đề.',
+                        answer: true,
+                        explanation: 'Đúng. Thông tin là cơ sở để ra quyết định nên chất lượng thông tin quyết định hiệu quả giải quyết vấn đề.'
+                    },
+                    {
+                        label: 'b)',
+                        text: 'Tìm được càng nhiều bài viết thì thông tin càng hữu ích, không cần quan tâm đến chất lượng.',
+                        answer: false,
+                        explanation: 'Sai. Chất lượng thông tin quan trọng hơn số lượng bản tin.'
+                    },
+                    {
+                        label: 'c)',
+                        text: 'Bài viết ghi sai tên và sai địa chỉ của trường là ví dụ về thông tin không đảm bảo tính chính xác.',
+                        answer: true,
+                        explanation: 'Đúng. Sai tên, sai địa chỉ, sai điểm chuẩn là biểu hiện của việc thiếu tính chính xác.'
+                    },
+                    {
+                        label: 'd)',
+                        text: 'Mọi thông tin tuyển sinh chắc chắn đều có trên website của Sở Giáo dục và Đào tạo hoặc của trường, nên Lan không cần đối chiếu với nguồn khác.',
+                        answer: false,
+                        explanation: 'Sai. Không phải thông tin nào (ví dụ nhận xét môi trường học tập, trải nghiệm thực tế) cũng có sẵn trên các trang đó, nên vẫn cần đối chiếu, kiểm chứng.'
+                    }
+                ]
+            },
+            {
+                id: 27,
+                type: 'tf',
+                lesson: 'Bài 4',
+                question: 'Câu 3 (Đúng – Sai): Khi sử dụng dịch vụ Internet, mỗi người cần hiểu biết về pháp luật và đạo đức. Xét các phát biểu sau:',
+                hint: 'Xét kĩ vấn đề bản quyền phần mềm (ý c) và quyền sở hữu trí tuệ (ý d).',
+                items: [
+                    {
+                        label: 'a)',
+                        text: 'Luật An ninh mạng quy định hoạt động bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội trên không gian mạng.',
+                        answer: true,
+                        explanation: 'Đúng. Đây chính là phạm vi điều chỉnh của Luật An ninh mạng ban hành năm 2018.'
+                    },
+                    {
+                        label: 'b)',
+                        text: 'Nếu người nhận đã phản hồi không muốn nhận quảng cáo mà vẫn tiếp tục gửi nhiều tin nhắn thì đó là hành vi quấy nhiễu.',
+                        answer: true,
+                        explanation: 'Đúng. Theo Bài 4, tiếp tục gửi tin nhắn rác khi người nhận đã từ chối là hành vi quấy nhiễu, vi phạm quy định.'
+                    },
+                    {
+                        label: 'c)',
+                        text: 'Sử dụng phần mềm không có bản quyền chỉ là chuyện riêng của cá nhân, không vi phạm pháp luật.',
+                        answer: false,
+                        explanation: 'Sai. Sử dụng phần mềm không có bản quyền là hành vi vi phạm pháp luật về sở hữu trí tuệ.'
+                    },
+                    {
+                        label: 'd)',
+                        text: 'Tuỳ tiện chia sẻ bài thơ, bức ảnh hay mã chương trình của người khác khi chưa được phép là hành vi vi phạm pháp luật về sở hữu trí tuệ.',
+                        answer: true,
+                        explanation: 'Đúng. Khi chia sẻ tác phẩm hoặc mã nguồn của người khác cần xin phép và ghi rõ nguồn.'
+                    }
+                ]
+            },
+            {
+                id: 28,
+                type: 'tf',
+                lesson: 'Bài 5',
+                question: 'Câu 4 (Đúng – Sai): Phần mềm mô phỏng ngày càng được dùng nhiều trong học tập. Xét các phát biểu sau:',
+                hint: 'Kiểm tra công thức hệ màu CMYK: Cyan + Yellow = Green; Cyan + Magenta = Blue; Magenta + Yellow = Red.',
+                items: [
+                    {
+                        label: 'a)',
+                        text: 'GeoGebra và Geometer’s Sketchpad là những phần mềm giúp vẽ hình học và giải toán.',
+                        answer: true,
+                        explanation: 'Đúng. Đây là các phần mềm mô phỏng toán học và hình học phổ biến.'
+                    },
+                    {
+                        label: 'b)',
+                        text: 'Trong hệ màu CMYK, trộn màu Cyan với màu Yellow sẽ tạo ra màu lục (Green).',
+                        answer: true,
+                        explanation: 'Đúng. Trong hệ màu CMYK: Cyan + Yellow = Green (xanh lục).'
+                    },
+                    {
+                        label: 'c)',
+                        text: 'Trong hệ màu CMYK, trộn màu Cyan với màu Magenta sẽ tạo ra màu đỏ (Red).',
+                        answer: false,
+                        explanation: 'Sai. Cyan + Magenta tạo ra màu lam (Blue); còn Magenta + Yellow mới tạo ra màu đỏ (Red).'
+                    },
+                    {
+                        label: 'd)',
+                        text: 'Phần mềm mô phỏng chỉ có ý nghĩa với giáo viên, học sinh không thể tự mình tìm hiểu, khám phá bằng phần mềm này.',
+                        answer: false,
+                        explanation: 'Sai. Phần mềm mô phỏng giúp mọi người dùng, đặc biệt là học sinh, tự tương tác, trải nghiệm và khám phá kiến thức.'
+                    }
+                ]
+            },
+            {
+                id: 29,
+                type: 'tf',
+                lesson: 'Bài 6, 7 & 8',
+                question: 'Câu 5 (Đúng – Sai): Một nhóm học sinh thực hành với phần mềm mô phỏng và công cụ trình bày thông tin. Xét các phát biểu sau:',
+                hint: 'Chú ý ý c): Gửi tệp đính kèm qua email có chỉnh sửa đồng thời theo thời gian thực được không?',
+                items: [
+                    {
+                        label: 'a)',
+                        text: 'Trong Geometer’s Sketchpad, em có thể mở tệp dữ liệu bằng File/Open hoặc tổ hợp phím Ctrl + O.',
+                        answer: true,
+                        explanation: 'Đúng. Theo Nhiệm vụ 3 (Bài 6), mở tệp TyLeVang.gsp bằng File/Open hoặc Ctrl + O.'
+                    },
+                    {
+                        label: 'b)',
+                        text: 'Nếu hình chữ nhật có tỉ lệ hai cạnh là tỉ lệ vàng ($\\frac{1 + \\sqrt{5}}{2} \\approx 1,618034$), sau khi cắt bỏ một hình vuông thì phần còn lại cũng là hình chữ nhật có tỉ lệ hai cạnh là tỉ lệ vàng.',
+                        answer: true,
+                        explanation: 'Đúng. Đây là tính chất toán học đặc biệt của hình chữ nhật tỉ lệ vàng được khám phá trong Geometer’s Sketchpad.'
+                    },
+                    {
+                        label: 'c)',
+                        text: 'Để nhiều bạn cùng chỉnh sửa bài trình chiếu theo thời gian thực, chỉ cần gửi tệp qua thư điện tử cho từng bạn.',
+                        answer: false,
+                        explanation: 'Sai. Gửi tệp qua thư điện tử tạo ra nhiều bản rời rạc; muốn cộng tác theo thời gian thực cần dùng phần mềm trình chiếu trực tuyến.'
+                    },
+                    {
+                        label: 'd)',
+                        text: 'Có thể dùng màu sắc trong bài trình chiếu để tăng sự chú ý của người xem và cải thiện khả năng hiển thị thông tin.',
+                        answer: true,
+                        explanation: 'Đúng. Đây là lưu ý quan trọng khi sử dụng công cụ trực quan trong Bài 7.'
+                    }
+                ]
+            }
+        ];
+
+        // 2. DỮ LIỆU KIẾN THỨC TRỌNG TÂM BÀI 1 - 8
+        const LESSONS_DATA = [
+            {
+                badge: 'Bài 1 · 5 lệnh hỏi',
+                title: 'Thế giới kĩ thuật số',
+                color: 'blue',
+                points: [
+                    '<strong>Bộ xử lí thông tin:</strong> Làm việc với dữ liệu biểu diễn dưới dạng <em>dãy bit</em>. Có trong máy tính và cả ti vi, tủ lạnh, máy giặt, nồi cơm điện, robot,…',
+                    '<strong>Thiết bị gắn bộ xử lí ở mọi lĩnh vực:</strong> Trường học (nhận dạng khuôn mặt, bảng điện tử); Ngân hàng/Giao thông (ATM, thu phí tự động); Y tế (máy chụp cắt lớp); Công nghiệp (robot lắp ráp).',
+                    '<strong>Khả năng của máy tính:</strong> Tính toán nhanh, bền bỉ, chính xác; lưu trữ lớn; kết nối toàn cầu tốc độ cao.',
+                    '<strong>Ứng dụng thực tế:</strong> Khoa học kĩ thuật (mô phỏng dòng chảy, dự báo thời tiết); vũ trụ (kính viễn vọng không gian Hubble); y tế, đời sống, giải trí.',
+                    '<strong>Tác động của CNTT:</strong> Giáo dục (học mọi lúc, mọi nơi); Xã hội (giảm phụ thuộc không gian, thời gian). Dùng sai cách gây hại sức khoẻ thể chất và tinh thần.'
+                ]
+            },
+            {
+                badge: 'Bài 2 · 1 lệnh hỏi',
+                title: 'Thông tin trong giải quyết vấn đề',
+                color: 'indigo',
+                points: [
+                    '<strong>Vai trò:</strong> Thông tin là cơ sở để đưa ra quyết định. <em>Chất lượng quan trọng hơn số lượng bản tin</em>.',
+                    '<strong>Tính mới:</strong> Thông tin có được cập nhật gần nhất không, có bị lỗi thời không.',
+                    '<strong>Tính chính xác:</strong> Nội dung có thật, xác minh được không (ví dụ: sai điểm tuyển sinh, sai tên/địa chỉ trường).',
+                    '<strong>Tính đầy đủ:</strong> Bao quát nhiều khía cạnh, cho cái nhìn tổng thể (ví dụ: thiếu học phí, môi trường học tập).',
+                    '<strong>Tính sử dụng được:</strong> Liên quan, phù hợp mục tiêu (ví dụ: du học nước ngoài không phù hợp mục tiêu chọn trường THPT công lập).',
+                    '<strong>KOL (Key Opinion Leader):</strong> Người dẫn dắt dư luận; cần cân nhắc, đánh giá chất lượng thông tin khi thấy KOL quảng cáo.'
+                ]
+            },
+            {
+                badge: 'Bài 3 · 1 lệnh hỏi',
+                title: 'Thực hành: Đánh giá chất lượng thông tin',
+                color: 'sky',
+                points: [
+                    '<strong>Nhiệm vụ 1 (Tìm kiếm):</strong> Xác định mục đích và yêu cầu tìm kiếm cụ thể → dùng máy tìm kiếm với từ khoá phù hợp → lưu tóm tắt và địa chỉ web.',
+                    '<strong>Nguồn tin cậy:</strong> Xem xét thẩm quyền nguồn. Tuyển sinh nên tìm trên website Sở GD&ĐT (tên miền <code>edu.vn</code>) và website nhà trường; vẫn cần đối chiếu, kiểm chứng.',
+                    '<strong>Nhiệm vụ 2 (Đánh giá &amp; Quyết định):</strong> Đánh giá theo 4 tiêu chí (kiểm tra ngày đăng, đối chiếu nhiều nguồn, xem bức tranh tổng thể, tránh tin giật gân câu view).',
+                    '<strong>Lựa chọn:</strong> Chọn phương án phù hợp năng lực, sở thích; lưu ý tính khả thi; sắp xếp thành danh sách theo thứ tự ưu tiên.'
+                ]
+            },
+            {
+                badge: 'Bài 4 · 1 lệnh hỏi',
+                title: 'Một số vấn đề pháp lí về sử dụng dịch vụ Internet',
+                color: 'cyan',
+                points: [
+                    '<strong>Tác động tiêu cực với con người:</strong> Nghiện Internet, mất ngủ; lộ thông tin cá nhân, mất tiền; quá lệ thuộc công nghệ; mất an toàn khi trò chuyện với người ẩn danh.',
+                    '<strong>Tác động tiêu cực với xã hội:</strong> Tệ nạn mạng (lừa đảo, đánh bạc trực tuyến); tự động hoá gây nguy cơ thất nghiệp; <em>rác thải điện tử</em> hại môi trường.',
+                    '<strong>Văn bản pháp luật:</strong> Luật CNTT số 67/2006/QH11 (<strong>2006</strong>); Nghị định 72/2013/NĐ-CP (<strong>2013</strong>); Luật An ninh mạng (<strong>2018</strong>).',
+                    '<strong>Ba nhóm hành vi cần tránh:</strong> (1) Vi phạm an ninh quốc gia, trật tự XH; (2) Xâm phạm nhân thân, uy tín cá nhân/tổ chức (đăng ảnh, địa chỉ, biển số xe khi chưa đồng ý); (3) Vi phạm sở hữu trí tuệ, tài sản, đánh bạc (dùng phần mềm lậu, chia sẻ bài/ảnh/mã nguồn chưa xin phép).'
+                ]
+            },
+            {
+                badge: 'Bài 5 · 8 lệnh hỏi (Trọng tâm)',
+                title: 'Tìm hiểu phần mềm mô phỏng',
+                color: 'amber',
+                points: [
+                    '<strong>Khái niệm:</strong> Thể hiện trực quan sự vận động của đối tượng, cho phép người dùng <em>tương tác</em> để tìm hiểu cách hoạt động.',
+                    '<strong>Ví dụ theo lĩnh vực:</strong> Vật lí (PhET, Crocodile Physics); Hoá học (Crocodile Chemistry/ChemLab); Hình học/Toán (GeoGebra, Cabri II plus, Cabri 3D, Geometer’s Sketchpad); Thuật toán (Flowgorithm); Giao thông (traffic-simulation.de); Pha màu (RGB, CMYK, RYB).',
+                    '<strong>Lợi ích:</strong> Chi phí thấp; học lí thuyết trực quan; tạo nhiều tình huống luyện tập; hạn chế hỏng thiết bị hoặc gây nguy hiểm.',
+                    '<strong>Lưu ý &amp; Hệ màu CMYK:</strong> Chọn phần mềm chất lượng cao, có bản quyền. CMYK: <code>Cyan + Yellow = Green</code>; <code>Cyan + Magenta = Blue</code>; <code>Magenta + Yellow = Red</code>.'
+                ]
+            },
+            {
+                badge: 'Bài 6 · 7 lệnh hỏi (Trọng tâm)',
+                title: 'Thực hành: Khai thác phần mềm mô phỏng',
+                color: 'amber',
+                points: [
+                    '<strong>Nhiệm vụ 1 (PhET):</strong> Truy cập <code>https://phet.colorado.edu</code> → Tiếng Việt → CÁC MÔ PHỎNG → “Năng lượng: các dạng và sự chuyển hoá” → nút ▶. Thiết bị chuyển hoá thành điện năng: <em>Pin mặt trời, máy phát điện</em>.',
+                    '<strong>Nhiệm vụ 2 (Mạch điện DC):</strong> <strong>Ampe kế mắc nối tiếp</strong> với đoạn mạch cần đo, tuyệt đối không mắc trực tiếp vào hai cực nguồn điện.',
+                    '<strong>Nhiệm vụ 3 (Tỉ lệ vàng - GSP):</strong> Mở tệp bằng <code>File/Open</code> hoặc <code>Ctrl + O</code>. Đo độ dài: <code>Measure/Length</code>. Tính tỉ lệ: <code>Alt + =</code> hoặc <code>Number/Calculate…</code>. Tỉ lệ vàng: $\\frac{1 + \\sqrt{5}}{2} \\approx 1,618034$. Hình chữ nhật tỉ lệ vàng cắt bỏ 1 hình vuông thì phần còn lại vẫn là hình chữ nhật tỉ lệ vàng.'
+                ]
+            },
+            {
+                badge: 'Bài 7 · 1 lệnh hỏi',
+                title: 'Trình bày thông tin trong trao đổi và hợp tác',
+                color: 'teal',
+                points: [
+                    '<strong>4 cách dùng sơ đồ tư duy, bài trình chiếu:</strong> (1) Trình bày trực tiếp; (2) Chia sẻ để xem; (3) Chia sẻ để thành viên chủ động cập nhật; (4) Chia sẻ để cộng tác theo thời gian thực (dùng phần mềm trực tuyến và mở kênh hội thoại).',
+                    '<strong>Đính kèm vào sơ đồ tư duy:</strong> Đính kèm văn bản, ảnh, video, trang tính để sơ đồ gọn trong 1 trang.',
+                    '<strong>Nguyên tắc trực quan:</strong> Đơn giản, rõ ràng, chọn minh hoạ tốt nhất (lịch sử → dòng thời gian). Hình ảnh sắc nét, dùng màu sắc tăng sự chú ý và cải thiện khả năng hiển thị.'
+                ]
+            },
+            {
+                badge: 'Bài 8 · 7 lệnh hỏi (Trọng tâm)',
+                title: 'Thực hành: Công cụ trực quan trong trao đổi & hợp tác',
+                color: 'amber',
+                points: [
+                    '<strong>Nhiệm vụ 1 (Sơ đồ tư duy MindMaple Lite):</strong> Chủ đề “Lược sử công cụ tính toán”. Đính kèm tệp: chọn nhánh → thẻ <code>Insert → Attachment</code> → chọn tệp → Open. Đính kèm liên kết: chọn nhánh → <code>Insert/Hyperlink</code> → dán địa chỉ vào ô <code>Link to</code> → OK.',
+                    '<strong>Nhiệm vụ 2 (Trình bày sơ đồ):</strong> Chọn cách sử dụng sơ đồ; trưởng nhóm trình bày; cả nhóm trao đổi, bổ sung và phân công.',
+                    '<strong>Nhiệm vụ 3 (Bài trình chiếu):</strong> Trang tiêu đề → <strong>Trang dàn ý</strong> (Mở đầu, dòng thời gian, nhân vật, các thế hệ máy tính,…) → Sơ đồ dòng thời gian (từ mẫu có sẵn trên Internet hoặc GV cung cấp) → chèn hình ảnh, biểu đồ, video hợp lí.'
+                ]
+            }
+        ];
+
+        // 3. DỮ LIỆU 6 CÂU TỰ LUẬN
+        const ESSAYS_DATA = [
+            {
+                num: 1,
+                lesson: 'Bài 1',
+                question: 'Em hãy nêu ba thiết bị có gắn bộ xử lí thông tin thuộc ba lĩnh vực khác nhau và cho biết mỗi thiết bị giúp ích gì cho con người.',
+                rubric: [
+                    '<strong>1. Lĩnh vực Ngân hàng – Máy rút tiền tự động (ATM):</strong> Giúp khách hàng rút tiền, chuyển khoản, kiểm tra số dư tự động, nhanh chóng 24/7 mà không cần giao dịch trực tiếp tại quầy.',
+                    '<strong>2. Lĩnh vực Y tế – Máy chụp cắt lớp:</strong> Giúp bác sĩ quan sát hình ảnh chi tiết bên trong cơ thể người bệnh để chẩn đoán bệnh chính xác và kịp thời.',
+                    '<strong>3. Lĩnh vực Công nghiệp – Robot lắp ráp:</strong> Giúp tự động hoá dây chuyền sản xuất, lắp ráp linh kiện chính xác, bền bỉ và an toàn thay thế con người trong môi trường độc hại.',
+                    '<em>(Thang điểm 1,0đ: Mỗi thiết bị đúng lĩnh vực và nêu đúng vai trò được 0,25đ × 3 = 0,75đ; trình bày rõ ràng, mạch lạc được 0,25đ. Có thể thay bằng thu phí tự động trong giao thông, bảng điện tử/máy chiếu trong giáo dục).</em>'
+                ]
+            },
+            {
+                num: 2,
+                lesson: 'Bài 2',
+                question: 'Vì sao cần quan tâm đến chất lượng thông tin khi tìm kiếm, tiếp nhận và trao đổi thông tin? Kể tên bốn tiêu chí đánh giá chất lượng thông tin và nêu một ví dụ cho một trong các tiêu chí đó.',
+                rubric: [
+                    '<strong>Giải thích (0,25đ):</strong> Thông tin là cơ sở để đưa ra quyết định. Nếu tiếp nhận thông tin kém chất lượng (sai lệch, lỗi thời, thiếu hụt) sẽ dẫn đến những quyết định sai lầm, gây thiệt hại.',
+                    '<strong>Bốn tiêu chí đánh giá chất lượng thông tin (0,5đ):</strong> (1) Tính mới; (2) Tính chính xác; (3) Tính đầy đủ; (4) Tính sử dụng được.',
+                    '<strong>Ví dụ minh hoạ (0,25đ):</strong> <em>Tính chính xác:</em> Một bài viết trên mạng ghi sai điểm chuẩn hoặc sai địa chỉ của trường THPT khiến học sinh hiểu nhầm khi đăng kí nguyện vọng.'
+                ]
+            },
+            {
+                num: 3,
+                lesson: 'Bài 3',
+                question: 'Em cần tìm thông tin để chọn môn học ở cấp THPT. (a) Nêu hai yêu cầu tìm kiếm cụ thể. (b) Nêu hai biện pháp để bảo đảm thông tin tìm được đáng tin cậy.',
+                rubric: [
+                    '<strong>(a) Hai yêu cầu tìm kiếm cụ thể (0,5đ – mỗi ý 0,25đ):</strong><br>• Tìm danh sách các môn học bắt buộc và các môn học lựa chọn theo Chương trình GDPT cấp THPT.<br>• Tìm các tổ hợp môn học cụ thể mà trường THPT em dự định thi vào đang tổ chức giảng dạy và chỉ tiêu từng tổ hợp.',
+                    '<strong>(b) Hai biện pháp bảo đảm thông tin đáng tin cậy (0,5đ – mỗi ý 0,25đ):</strong><br>• Ưu tiên tìm kiếm trên các nguồn chính thống có thẩm quyền như website của Bộ/Sở Giáo dục và Đào tạo (tên miền <code>edu.vn</code>) và trang thông tin chính thức của trường THPT.<br>• Kiểm tra ngày đăng/ngày cập nhật mới nhất và đối chiếu thông tin từ nhiều nguồn uy tín khác nhau, không tin ngay vào các bài viết giật gân câu lượt xem.'
+                ]
+            },
+            {
+                num: 4,
+                lesson: 'Bài 4',
+                question: 'Em hãy nêu ba hành vi vi phạm pháp luật, trái đạo đức hoặc thiếu văn hoá trong môi trường số và cho biết cách ứng xử đúng với mỗi hành vi.',
+                rubric: [
+                    '<strong>1. Đăng ảnh, địa chỉ nhà riêng của người khác lên mạng khi chưa được đồng ý:</strong> <em>Cách ứng xử đúng:</em> Tuyệt đối không tự ý đăng tải thông tin đời tư của người khác; luôn xin phép trước khi chia sẻ hình ảnh có mặt người khác.',
+                    '<strong>2. Sử dụng phần mềm không có bản quyền (phần mềm bẻ khoá):</strong> <em>Cách ứng xử đúng:</em> Tôn trọng quyền sở hữu trí tuệ, chỉ cài đặt và sử dụng phần mềm có bản quyền hợp pháp hoặc các phần mềm nguồn mở miễn phí.',
+                    '<strong>3. Chia sẻ tin giả, thông tin sai sự thật chưa kiểm chứng (hoặc bắt nạt qua mạng):</strong> <em>Cách ứng xử đúng:</em> Luôn kiểm chứng nguồn tin trước khi chia sẻ; giao tiếp lịch sự, tôn trọng mọi người và báo cáo các nội dung xấu độc cho cơ quan chức năng/người lớn.',
+                    '<em>(Thang điểm 1,0đ: Mỗi hành vi và cách ứng xử đúng được 0,25đ × 3 = 0,75đ; trình bày rõ ràng được 0,25đ).</em>'
+                ]
+            },
+            {
+                num: 5,
+                lesson: 'Bài 5 – Bài 6',
+                question: '(a) Nêu ba bước truy cập mô phỏng “Năng lượng: các dạng và sự chuyển hoá” của phần mềm PhET. (b) Nêu một tình huống năng lượng được chuyển hoá từ dạng này sang dạng khác mà em quan sát được trong mô phỏng.',
+                rubric: [
+                    '<strong>(a) Ba bước truy cập mô phỏng trên PhET (0,75đ – mỗi bước 0,25đ):</strong><br>• <em>Bước 1:</em> Mở trình duyệt web, truy cập địa chỉ <code>https://phet.colorado.edu</code> và chọn ngôn ngữ Tiếng Việt ở cuối trang.<br>• <em>Bước 2:</em> Chọn mục <strong>CÁC MÔ PHỎNG</strong> (hoặc Vật lí) và tìm chọn mô phỏng <em>“Năng lượng: các dạng và sự chuyển hoá”</em>.<br>• <em>Bước 3:</em> Nháy vào nút biểu tượng phát (<strong>▶</strong>) để mở cửa sổ tương tác của mô phỏng.',
+                    '<strong>(b) Một tình huống chuyển hoá năng lượng (0,25đ):</strong><br>• Ví dụ: Người đạp xe (cơ năng) làm quay <strong>máy phát điện</strong> để chuyển hoá thành <strong>điện năng</strong>, dòng điện chạy qua làm nóng <strong>bếp điện</strong> (nhiệt năng) hoặc làm sáng <strong>bóng đèn</strong> (quang năng và nhiệt năng).'
+                ]
+            },
+            {
+                num: 6,
+                lesson: 'Bài 7 – Bài 8',
+                question: 'Nhóm em phải hoàn thiện một bài trình chiếu nhưng không thể họp trực tiếp. (a) Nêu hai cách chia sẻ hoặc cộng tác phù hợp. (b) Vì sao nên mở kênh hội thoại khi nhiều bạn cùng chỉnh sửa một sản phẩm?',
+                rubric: [
+                    '<strong>(a) Hai cách chia sẻ hoặc cộng tác phù hợp (0,5đ – mỗi cách 0,25đ):</strong><br>• <em>Cách 1:</em> Chia sẻ tệp bài trình chiếu để các thành viên khác chủ động tải về hoặc mở cập nhật nội dung vào thời gian thuận tiện của mỗi người.<br>• <em>Cách 2:</em> Chia sẻ để cộng tác theo thời gian thực bằng các phần mềm bài trình chiếu trực tuyến (như Google Slides, PowerPoint Online) để nhiều thành viên cùng chỉnh sửa đồng thời.',
+                    '<strong>(b) Lí do nên mở kênh hội thoại khi cùng chỉnh sửa (0,5đ):</strong><br>• Giúp các thành viên dễ dàng trao đổi, thảo luận trực tiếp trong quá trình làm việc, phân công rõ ràng từng trang chiếu, tránh việc chỉnh sửa chồng chéo hoặc xoá nhầm nội dung của nhau và nhanh chóng thống nhất bố cục chung của cả nhóm.'
+                ]
+            }
+        ];
+
+        // 4. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG
+        let state = {
+            filter: 'all', // 'all' | 'mcq' | 'tf'
+            questions: [], // Danh sách câu hỏi đã được chuẩn bị (xáo trộn đáp án MCQ)
+            currentIndex: 0,
+            totalMistakes: 0,
+            // Lưu trạng thái từng câu theo id:
+            // Với MCQ: { completed: bool, wrongChoices: Set<number>, showHint: bool }
+            // Với TF:  { completed: bool, items: [ { solved: bool, wrongChoice: null | boolean } x 4 ], showHint: bool }
+            progress: {}
+        };
+
+        // Hàm xáo trộn mảng (Fisher-Yates)
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Khởi tạo danh sách câu hỏi và xáo trộn đáp án A, B, C, D
+        function prepareQuestions() {
+            const labels = ['A', 'B', 'C', 'D'];
+            state.questions = RAW_QUESTIONS.map(q => {
+                if (q.type === 'mcq') {
+                    const rawOpts = [
+                        { text: q.correct, isCorrect: true },
+                        ...q.wrongs.map(w => ({ text: w, isCorrect: false }))
+                    ];
+                    const shuffled = shuffleArray(rawOpts).map((opt, idx) => ({
+                        letter: labels[idx],
+                        text: opt.text,
+                        isCorrect: opt.isCorrect
+                    }));
+                    return { ...q, options: shuffled };
+                } else {
+                    return { ...q };
+                }
+            });
+
+            state.progress = {};
+            state.questions.forEach(q => {
+                if (q.type === 'mcq') {
+                    state.progress[q.id] = {
+                        completed: false,
+                        wrongIndices: [],
+                        showHint: false
+                    };
+                } else {
+                    state.progress[q.id] = {
+                        completed: false,
+                        showHint: false,
+                        items: q.items.map(() => ({
+                            solved: false,
+                            wrongVal: null // true hoặc false nếu vừa chọn sai
+                        }))
+                    };
+                }
+            });
+            state.currentIndex = 0;
+            state.totalMistakes = 0;
+        }
+
+        // Lấy danh sách câu hỏi theo bộ lọc hiện tại
+        function getFilteredQuestions() {
+            if (state.filter === 'all') return state.questions;
+            return state.questions.filter(q => q.type === state.filter);
+        }
+
+        // Render KaTeX an toàn
+        function triggerKaTeX(element = document.body) {
+            if (typeof renderMathInElement === 'function') {
+                try {
+                    renderMathInElement(element, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false },
+                            { left: '\\(', right: '\\)', display: false },
+                            { left: '\\[', right: '\\]', display: true }
+                        ],
+                        throwOnError: false
+                    });
+                } catch (e) {
+                    console.warn('KaTeX render warning:', e);
+                }
+            }
+        }
+
+        // 5. RENDER GIAO DIỆN TRẮC NGHIỆM
+        function renderQuiz() {
+            const list = getFilteredQuestions();
+            if (state.currentIndex >= list.length) state.currentIndex = 0;
+
+            const q = list[state.currentIndex];
+            const prog = state.progress[q.id];
+
+            // Ẩn màn hình tổng kết, hiện thẻ câu hỏi
+            document.getElementById('summaryScreen').classList.add('hidden');
+            document.getElementById('quizCard').classList.remove('hidden');
+
+            // Cập nhật thống kê tổng quan
+            const completedCount = list.filter(item => state.progress[item.id].completed).length;
+            document.getElementById('statCompleted').textContent = completedCount;
+            document.getElementById('statTotal').textContent = list.length;
+            document.getElementById('statMistakes').textContent = state.totalMistakes;
+
+            const pct = Math.round((completedCount / list.length) * 100);
+            document.getElementById('progressLabel').textContent = `Câu ${state.currentIndex + 1} / ${list.length}`;
+            document.getElementById('progressPercent').textContent = `${pct}% hoàn thành`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            // Render lưới số câu hỏi điều hướng nhanh
+            const navGrid = document.getElementById('questionNavGrid');
+            navGrid.innerHTML = list.map((item, idx) => {
+                const isCurrent = idx === state.currentIndex;
+                const isDone = state.progress[item.id].completed;
+                let cls = 'w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center transition-all border ';
+                if (isCurrent) {
+                    cls += 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-200';
+                } else if (isDone) {
+                    cls += 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100';
+                } else {
+                    cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+                }
+                return `<button onclick="jumpToQuestion(${idx})" class="${cls}" title="Chuyển đến câu ${idx + 1}">${idx + 1}</button>`;
+            }).join('');
+
+            // Badge loại câu hỏi & bài học
+            const badgeType = document.getElementById('qBadgeType');
+            if (q.type === 'mcq') {
+                badgeType.textContent = 'Trắc nghiệm 4 lựa chọn';
+                badgeType.className = 'px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800';
+            } else {
+                badgeType.textContent = 'Trắc nghiệm Đúng – Sai (4 ý)';
+                badgeType.className = 'px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-purple-100 text-purple-800';
+            }
+            document.getElementById('qBadgeLesson').textContent = q.lesson;
+
+            // Gợi ý
+            const hintBox = document.getElementById('hintBox');
+            const btnHint = document.getElementById('btnToggleHint');
+            document.getElementById('hintText').innerHTML = q.hint;
+            if (prog.showHint) {
+                hintBox.classList.remove('hidden');
+                btnHint.classList.add('bg-amber-200', 'border-amber-400');
+            } else {
+                hintBox.classList.add('hidden');
+                btnHint.classList.remove('bg-amber-200', 'border-amber-400');
+            }
+
+            // Tiêu đề câu hỏi
+            const displayNum = state.filter === 'mcq' ? `Câu ${state.currentIndex + 1}` :
+                               state.filter === 'tf' ? `Câu ${state.currentIndex + 1}` :
+                               `Câu ${state.currentIndex + 1}`;
+            const cleanQuestion = q.question.replace(/^Câu \d+ \(Đúng – Sai\):\s*/, '');
+            document.getElementById('questionTitle').innerHTML = `<span class="text-indigo-700 mr-1.5">${displayNum}:</span>${cleanQuestion}`;
+
+            // Render đáp án
+            const optionsContainer = document.getElementById('optionsContainer');
+            const feedbackContainer = document.getElementById('feedbackContainer');
+            feedbackContainer.innerHTML = '';
+            feedbackContainer.classList.add('hidden');
+
+            if (q.type === 'mcq') {
+                optionsContainer.innerHTML = q.options.map((opt, idx) => {
+                    const isWrong = prog.wrongIndices.includes(idx);
+                    const isRightSelected = prog.completed && opt.isCorrect;
+
+                    let btnClass = 'w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 ';
+                    let circleClass = 'w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 transition-colors ';
+                    let disabledAttr = '';
+
+                    if (isRightSelected) {
+                        btnClass += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-xs';
+                        circleClass += 'bg-emerald-600 text-white';
+                        disabledAttr = 'disabled';
+                    } else if (isWrong) {
+                        btnClass += 'bg-rose-50/70 border-rose-300 text-rose-800/75 opacity-70 cursor-not-allowed';
+                        circleClass += 'bg-rose-200 text-rose-800';
+                        disabledAttr = 'disabled';
+                    } else if (prog.completed) {
+                        btnClass += 'bg-slate-50 border-slate-200 text-slate-400 opacity-60 cursor-not-allowed';
+                        circleClass += 'bg-slate-200 text-slate-500';
+                        disabledAttr = 'disabled';
+                    } else {
+                        btnClass += 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800 cursor-pointer active:scale-[0.99]';
+                        circleClass += 'bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white';
+                    }
+
+                    return `
+                        <button onclick="handleMcqChoice(${idx})" ${disabledAttr} class="group ${btnClass}">
+                            <span class="${circleClass}">${opt.letter}</span>
+                            <span class="pt-1 font-medium text-sm sm:text-base leading-snug flex-1">${opt.text}</span>
+                            ${isRightSelected ? '<span class="text-emerald-600 font-bold text-sm shrink-0 pt-1">✓ Chính xác</span>' : ''}
+                            ${isWrong ? '<span class="text-rose-600 font-bold text-xs shrink-0 pt-1.5">✕ Sai</span>' : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                // Hiển thị thông báo lỗi hoặc lời giải chi tiết
+                if (prog.completed) {
+                    feedbackContainer.classList.remove('hidden');
+                    feedbackContainer.innerHTML = `
+                        <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-xl text-emerald-950">
+                            <div class="font-bold text-emerald-800 flex items-center gap-1.5 mb-1">
+                                <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Chính xác! Giải thích kiến thức trọng tâm:</span>
+                            </div>
+                            <p class="text-sm leading-relaxed">${q.explanation}</p>
+                        </div>
+                    `;
+                } else if (prog.wrongIndices.length > 0) {
+                    feedbackContainer.classList.remove('hidden');
+                    feedbackContainer.innerHTML = `
+                        <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-xl text-rose-900 animate-shake">
+                            <div class="font-bold flex items-center gap-1.5">
+                                <svg class="w-5 h-5 text-rose-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                                <span>Chưa chính xác! Em hãy đọc kĩ lại đề (hoặc bấm “Xem gợi ý cách làm”) và chọn lại đáp án khác nhé.</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+            } else {
+                // DẠNG TRẮC NGHIỆM ĐÚNG - SAI (4 Ý a, b, c, d)
+                optionsContainer.innerHTML = q.items.map((item, idx) => {
+                    const itemState = prog.items[idx];
+                    const isSolved = itemState.solved;
+                    const wrongVal = itemState.wrongVal; // true hoặc false nếu vừa chọn sai
+
+                    let rowBorder = 'border-slate-200 bg-slate-50/50';
+                    if (isSolved) rowBorder = 'border-emerald-300 bg-emerald-50/40';
+                    else if (wrongVal !== null) rowBorder = 'border-rose-300 bg-rose-50/40';
+
+                    // Nút Đúng
+                    let trueBtnCls = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all ';
+                    let trueDisabled = '';
+                    if (isSolved && item.answer === true) {
+                        trueBtnCls += 'bg-emerald-600 text-white border-emerald-600 shadow-xs';
+                        trueDisabled = 'disabled';
+                    } else if (isSolved) {
+                        trueBtnCls += 'bg-slate-100 text-slate-400 border-slate-200 opacity-50 cursor-not-allowed';
+                        trueDisabled = 'disabled';
+                    } else if (wrongVal === true) {
+                        trueBtnCls += 'bg-rose-100 text-rose-700 border-rose-300 opacity-65 cursor-not-allowed';
+                        trueDisabled = 'disabled';
+                    } else {
+                        trueBtnCls += 'bg-white text-slate-700 border-slate-300 hover:border-indigo-500 hover:text-indigo-700 cursor-pointer';
+                    }
+
+                    // Nút Sai
+                    let falseBtnCls = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all ';
+                    let falseDisabled = '';
+                    if (isSolved && item.answer === false) {
+                        falseBtnCls += 'bg-emerald-600 text-white border-emerald-600 shadow-xs';
+                        falseDisabled = 'disabled';
+                    } else if (isSolved) {
+                        falseBtnCls += 'bg-slate-100 text-slate-400 border-slate-200 opacity-50 cursor-not-allowed';
+                        falseDisabled = 'disabled';
+                    } else if (wrongVal === false) {
+                        falseBtnCls += 'bg-rose-100 text-rose-700 border-rose-300 opacity-65 cursor-not-allowed';
+                        falseDisabled = 'disabled';
+                    } else {
+                        falseBtnCls += 'bg-white text-slate-700 border-slate-300 hover:border-indigo-500 hover:text-indigo-700 cursor-pointer';
+                    }
+
+                    return `
+                        <div class="p-4 rounded-xl border-2 ${rowBorder} transition-all">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="text-sm sm:text-base text-slate-800 leading-relaxed flex-1">
+                                    <span class="font-extrabold text-indigo-700 mr-1.5">${item.label}</span>
+                                    <span>${item.text}</span>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                    <button onclick="handleTfChoice(${idx}, true)" ${trueDisabled} class="${trueBtnCls}">Đúng</button>
+                                    <button onclick="handleTfChoice(${idx}, false)" ${falseDisabled} class="${falseBtnCls}">Sai</button>
+                                </div>
+                            </div>
+                            ${(!isSolved && wrongVal !== null) ? `
+                                <div class="mt-2.5 text-xs font-semibold text-rose-700 flex items-center gap-1 animate-shake">
+                                    <span>✕ Ý ${item.label} chưa chính xác! Em hãy suy nghĩ kĩ và chọn lại nhé.</span>
+                                </div>
+                            ` : ''}
+                            ${isSolved ? `
+                                <div class="mt-2.5 text-xs font-semibold text-emerald-700 flex items-center gap-1">
+                                    <span>✓ Chính xác (${item.answer ? 'Đúng' : 'Sai'})</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+
+                // Khi hoàn thành đúng cả 4 ý -> Hiển thị giải thích chi tiết cả 4 ý
+                if (prog.completed) {
+                    feedbackContainer.classList.remove('hidden');
+                    feedbackContainer.innerHTML = `
+                        <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 sm:p-5 rounded-r-xl text-emerald-950 space-y-2">
+                            <div class="font-bold text-emerald-800 flex items-center gap-1.5">
+                                <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span>Hoàn thành xuất sắc cả 4 ý! Giải thích chi tiết:</span>
+                            </div>
+                            <ul class="text-sm space-y-1.5 leading-relaxed">
+                                ${q.items.map(it => `<li><strong class="text-emerald-900">${it.label}</strong> ${it.explanation}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+            }
+
+            // Cập nhật trạng thái nút Câu trước / Câu tiếp theo
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+            const btnNextText = document.getElementById('btnNextText');
+            const lockNotice = document.getElementById('lockNotice');
+
+            btnPrev.disabled = state.currentIndex === 0;
+            btnNext.disabled = !prog.completed;
+
+            if (prog.completed) {
+                lockNotice.classList.add('hidden');
+                lockNotice.classList.remove('sm:flex');
+            } else {
+                lockNotice.classList.remove('hidden');
+                lockNotice.classList.add('sm:flex');
+            }
+
+            if (state.currentIndex === list.length - 1) {
+                btnNextText.textContent = 'Hoàn thành & Xem tổng kết';
+            } else {
+                btnNextText.textContent = 'Câu tiếp theo';
+            }
+
+            // Render lại công thức toán KaTeX
+            triggerKaTeX(document.getElementById('quizCard'));
+        }
+
+        // Xử lý chọn đáp án MCQ
+        function handleMcqChoice(optIndex) {
+            const list = getFilteredQuestions();
+            const q = list[state.currentIndex];
+            const prog = state.progress[q.id];
+
+            if (prog.completed || prog.wrongIndices.includes(optIndex)) return;
+
+            const chosen = q.options[optIndex];
+            if (chosen.isCorrect) {
+                prog.completed = true;
+            } else {
+                prog.wrongIndices.push(optIndex);
+                state.totalMistakes++;
+            }
+            renderQuiz();
+        }
+
+        // Xử lý chọn Đúng/Sai cho từng ý a, b, c, d
+        function handleTfChoice(itemIndex, userVal) {
+            const list = getFilteredQuestions();
+            const q = list[state.currentIndex];
+            const prog = state.progress[q.id];
+            const itemState = prog.items[itemIndex];
+
+            if (itemState.solved || itemState.wrongVal === userVal) return;
+
+            const correctVal = q.items[itemIndex].answer;
+            if (userVal === correctVal) {
+                itemState.solved = true;
+                itemState.wrongVal = null;
+                // Kiểm tra xem đã đúng hết cả 4 ý chưa
+                if (prog.items.every(it => it.solved)) {
+                    prog.completed = true;
+                }
+            } else {
+                itemState.wrongVal = userVal;
+                state.totalMistakes++;
+            }
+            renderQuiz();
+        }
+
+        // Bật / tắt gợi ý cách làm
+        function toggleHint() {
+            const list = getFilteredQuestions();
+            const q = list[state.currentIndex];
+            state.progress[q.id].showHint = !state.progress[q.id].showHint;
+            renderQuiz();
+        }
+
+        // Điều hướng câu hỏi
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuiz();
+            }
+        }
+
+        function nextQuestion() {
+            const list = getFilteredQuestions();
+            const q = list[state.currentIndex];
+            if (!state.progress[q.id].completed) return;
+
+            if (state.currentIndex < list.length - 1) {
+                state.currentIndex++;
+                renderQuiz();
+            } else {
+                showSummaryScreen();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            state.currentIndex = index;
+            renderQuiz();
+        }
+
+        // Hiển thị màn hình tổng kết + hiệu ứng pháo hoa
+        function showSummaryScreen() {
+            const list = getFilteredQuestions();
+            const doneCount = list.filter(item => state.progress[item.id].completed).length;
+
+            document.getElementById('quizCard').classList.add('hidden');
+            const summary = document.getElementById('summaryScreen');
+            summary.classList.remove('hidden');
+
+            document.getElementById('sumTotalDone').textContent = `${doneCount} / ${list.length}`;
+            document.getElementById('sumMistakes').textContent = state.totalMistakes;
+
+            let rating = 'Rất vững kiến thức!';
+            if (state.totalMistakes === 0) rating = 'Tuyệt đối xuất sắc (0 lỗi)!';
+            else if (state.totalMistakes <= 5) rating = 'Nắm bài rất tốt!';
+            else rating = 'Cần ôn thêm các câu hay nhầm!';
+            document.getElementById('sumRating').textContent = rating;
+
+            // Bắn pháo hoa chúc mừng
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 110,
+                    spread: 75,
+                    origin: { y: 0.6 }
+                });
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 70,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 }
+                    });
+                    confetti({
+                        particleCount: 70,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 }
+                    });
+                }, 350);
+            }
+        }
+
+        // Bộ lọc phân loại câu hỏi
+        function setFilter(filterKey) {
+            state.filter = filterKey;
+            state.currentIndex = 0;
+
+            ['all', 'mcq', 'tf'].forEach(key => {
+                const btn = document.getElementById(`filter-${key}`);
+                if (key === filterKey) {
+                    btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+
+            renderQuiz();
+        }
+
+        // Modal xác nhận làm lại
+        function openResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+        function executeReset() {
+            closeResetModal();
+            prepareQuestions();
+            renderQuiz();
+        }
+
+        // 6. CHUYỂN ĐỔI 2 TAB CHÍNH
+        function switchMainTab(tab) {
+            const secQuiz = document.getElementById('sectionQuiz');
+            const secStudy = document.getElementById('sectionStudy');
+            const btnQuiz = document.getElementById('tabBtnQuiz');
+            const btnStudy = document.getElementById('tabBtnStudy');
+
+            if (tab === 'quiz') {
+                secQuiz.classList.remove('hidden');
+                secStudy.classList.add('hidden');
+                btnQuiz.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm';
+                btnStudy.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-blue-100 hover:text-white';
+                triggerKaTeX(secQuiz);
+            } else {
+                secQuiz.classList.add('hidden');
+                secStudy.classList.remove('hidden');
+                btnStudy.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm';
+                btnQuiz.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-blue-100 hover:text-white';
+                triggerKaTeX(secStudy);
+            }
+        }
+
+        // 7. RENDER TAB 2: KIẾN THỨC TRỌNG TÂM & TỰ LUẬN
+        function renderStudySection() {
+            // Render 8 thẻ bài học
+            const lessonsContainer = document.getElementById('lessonsContainer');
+            lessonsContainer.innerHTML = LESSONS_DATA.map((lesson, idx) => {
+                const isHighlight = lesson.color === 'amber';
+                const cardBorder = isHighlight ? 'border-amber-300 ring-1 ring-amber-200' : 'border-slate-200';
+                const badgeCls = isHighlight ? 'bg-amber-100 text-amber-900' : 'bg-indigo-50 text-indigo-700';
+
+                return `
+                    <div class="bg-white rounded-2xl border ${cardBorder} shadow-xs overflow-hidden flex flex-col">
+                        <button onclick="toggleLessonCard(${idx})" class="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-3 hover:bg-slate-50/80 transition-colors">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold ${badgeCls} mb-1.5">${lesson.badge}</span>
+                                <h4 class="text-base font-bold text-slate-900">${lesson.title}</h4>
+                            </div>
+                            <span id="lessonIcon-${idx}" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-1 transition-transform">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </button>
+                        <div id="lessonBody-${idx}" class="px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100 text-sm text-slate-700 space-y-2 leading-relaxed">
+                            <ul class="space-y-2 list-disc list-inside">
+                                ${lesson.points.map(pt => `<li>${pt}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render 6 câu tự luận
+            const essayContainer = document.getElementById('essayContainer');
+            essayContainer.innerHTML = ESSAYS_DATA.map((es, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800">${es.lesson} · 1,0 điểm</span>
+                            <h4 class="text-base font-bold text-slate-900 leading-relaxed">
+                                <span class="text-indigo-700">Câu ${es.num}:</span> ${es.question}
+                            </h4>
+                        </div>
+                        <button onclick="toggleEssayRubric(${idx})" id="essayBtn-${idx}" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors self-start">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            <span>Xem gợi ý đáp án &amp; Thang điểm</span>
+                        </button>
+                    </div>
+                    <div id="essayRubric-${idx}" class="hidden bg-emerald-50/80 border-l-4 border-emerald-500 p-4 rounded-r-xl text-sm text-slate-800 space-y-2 leading-relaxed animate-fade-in">
+                        ${es.rubric.map(line => `<p>${line}</p>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleLessonCard(idx) {
+            const body = document.getElementById(`lessonBody-${idx}`);
+            const icon = document.getElementById(`lessonIcon-${idx}`);
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+            triggerKaTeX(body);
+        }
+
+        function toggleEssayRubric(idx) {
+            const box = document.getElementById(`essayRubric-${idx}`);
+            const btn = document.getElementById(`essayBtn-${idx}`);
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btn.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path></svg>
+                    <span>Ẩn gợi ý đáp án</span>
+                `;
+                triggerKaTeX(box);
+            } else {
+                box.classList.add('hidden');
+                btn.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    <span>Xem gợi ý đáp án &amp; Thang điểm</span>
+                `;
+            }
+        }
+
+        // KHỞI CHẠY KHI TẢI TRANG
+        window.addEventListener('DOMContentLoaded', () => {
+            prepareQuestions();
+            renderStudySection();
+            renderQuiz();
+        });
+
+        window.addEventListener('load', () => {
+            triggerKaTeX(document.body);
+        });
+    </script>
+</body>
+</html>
